@@ -57,7 +57,7 @@ DynamicArray create_array(int capacity, Typetag type) {
 }
 
 void push(DynamicArray *arr, void *value) {
-    printf("Pushing value %c\n", *(char *)value);
+   
     size_t type_size = get_type_size(arr);
     Typetag type = arr -> type;
 
@@ -68,10 +68,13 @@ void push(DynamicArray *arr, void *value) {
     }
 
     if(type == TYPE_INT) {
+         printf("Pushing value %d\n", *(int *)value);
         ((int *)arr->data)[arr->size++] = *(int *)value;
     } else if(type == TYPE_FLOAT) {
+         printf("Pushing value %f\n", *(float *)value);
         ((float *)arr->data)[arr->size++] = *(float *)value;
     } else if(type == TYPE_CHAR) {
+         printf("Pushing value %c\n", *(char *)value);
         ((char *)arr->data)[arr->size++] = *(char *)value;
     }
 
@@ -96,16 +99,35 @@ void *get(DynamicArray *arr, int index) {
     }
 }
 
-// int pop(DynamicArray *arr) {
-//     if(arr->size == 0){
-//         printf("Array is empty\n");
-//         return -1;
-//     }
+void *pop(DynamicArray *arr) {
+    Typetag type = arr -> type;
+    if(arr->size == 0){
+        printf("Array is empty\n");
+        return NULL;
+    }
+     if(type == TYPE_INT) {
+        ((int *)arr->data)[arr->size] = 0;
+        void* removedElement =  &((int *)arr->data)[--arr->size];
+        printf("Removing element ===> %d\n",*((int*)removedElement));
+        printf("New Array Size ===>  %d\n",arr->size);
+        return removedElement;
+    } else if(type == TYPE_FLOAT) {
+        ((float *)arr->data)[arr->size] = 0;
+       void* removedElement =  &((float *)arr->data)[--arr->size];
+        printf("Removing element ===> %f\n",*((float*)removedElement));
+        printf("New Array Size ===>  %d\n",arr->size);
+        return removedElement;
+    } else if(type == TYPE_CHAR) {
+        ((char *)arr->data)[arr->size] = 0;
+       void* removedElement =  &((char *)arr->data)[--arr->size];
+        printf("Removing element ===> %c\n",*((int*)removedElement));
+        printf("New Array Size ===>  %d\n",arr->size);
+        return removedElement;
+    }else{
+        return NULL;
+    }
     
-//     int removedElement = arr->data[arr->size];
-//     arr->data[--arr->size] = 0;
-//     return removedElement;
-// }
+}
 
 void free_array(DynamicArray *arr) {
     free(arr->data);
@@ -136,18 +158,18 @@ void print_array(DynamicArray *arr) {
 }
 int main() {
 
-    DynamicArray arr = create_array(2, TYPE_CHAR);
-    char val1 = 'a';
-    char val2 = 'b';
+    DynamicArray arr = create_array(2, TYPE_INT);
+    int val1 = 1;
+    int val2 = 2;
     // int val3 = 30;
     push(&arr, &val1);
     push(&arr, &val2);
     // push(&arr, &val3);
-    // pop(&arr);
+    pop(&arr);
     print_array(&arr);
    
     printf("\n");
-    // printf("%d",(* int)arr.data[1]);
+    // printf("%d", ((char *)arr.data)[2]);
 
     free_array(&arr);
     return 0;
